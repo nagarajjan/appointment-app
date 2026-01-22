@@ -1,0 +1,159 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Institution {
+  id          String       @id @default(uuid())
+  name        String
+  createdAt   DateTime     @default(now())
+  departments Department[]
+  users       User[]       @relation("InstitutionUsers")
+}
+
+model Department {
+  id            String                @id @default(uuid())
+  name          String
+  institutionId String
+  createdAt     DateTime              @default(now())
+  institution   Institution           @relation(fields: [institutionId], references: [id])
+  doctors       DoctorProfile[]
+  symptomMaps   SymptomToDepartment[]
+}
+
+model Symptom {
+  id       String                @id @default(uuid())
+  name     String                @unique
+  mappings SymptomToDepartment[]
+}
+
+model SymptomToDepartment {
+  id           String     @id @default(uuid())
+  symptomId    String
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  symptom      Symptom    @relation(fields: [symptomId], references: [id], onDelete: Cascade)
+
+  @@unique([symptomId, departmentId])
+}
+
+model User {
+  id             String          @id @default(uuid())
+  email          String          @unique
+  name           String
+  role           String          @default("PATIENT")
+  nationalId     String?
+  phone          String?
+  address        String?
+  dob            DateTime?
+  institutionId  String?
+  isActive       Boolean         @default(true)
+  createdAt      DateTime        @default(now())
+  doctorProfile  DoctorProfile?
+  patientProfile PatientProfile?
+  institution    Institution?    @relation("InstitutionUsers", fields: [institutionId], references: [id])
+  preferredCommunication String @default("EMAIL") // EMAIL or PHONE
+}
+
+model DoctorProfile {
+  id            String        @id @default(uuid())
+  userId        String        @unique
+  departmentId  String
+  qualification String?
+  experience    Int?
+  bio           String?
+  status        String        @default("ACTIVE")
+  removedAt     DateTime?
+  appointments  Appointment[]
+  department    Department    @relation(fields: [departmentId], references: [id])
+  user          User          @relation(fields: [userId], references: [id])
+}
+
+model PatientProfile {
+  id               String        @id @default(uuid())
+  userId           String        @unique
+  isMinor          Boolean       @default(false)
+  guardianName     String?
+  guardianContact  String?
+  guardianRelation String?
+  appointments     Appointment[]
+  user             User          @relation(fields: [userId], references: [id])
+}
+
+model Appointment {
+  id                 String          @id @default(uuid())
+  startTime          DateTime
+  endTime            DateTime
+  status             String          @default("PENDING")
+  cancellationReason String?
+  patientId          String?
+  doctorId           String
+  symptoms           String?
+  createdAt          DateTime        @default(now())
+  doctor             DoctorProfile   @relation(fields: [doctorId], references: [id])
+  patient            PatientProfile? @relation(fields: [patientId], references: [id])
+  consultation       Consultation?
+  rejection          AppointmentRejection?
+}
+
+model AppointmentRejection {
+  id            String      @id @default(uuid())
+  appointmentId String      @unique
+  reason        String
+  doctorNotes   String?
+  createdAt     DateTime    @default(now())
+  appointment   Appointment @relation(fields: [appointmentId], references: [id])
+}
+
+model Consultation {
+  id               String      @id @default(uuid())
+  appointmentId    String      @unique
+  symptoms         String?
+  diagnosis        String?
+  prescription     String?
+  details          String?
+  aiHistorySummary String?
+  billingAmount    Float       @default(0.0)
+  createdAt        DateTime    @default(now())
+  appointment      Appointment @relation(fields: [appointmentId], references: [id])
+  invoice          Invoice?
+}
+
+model Invoice {
+  id             String       @id @default(uuid())
+  consultationId String       @unique
+  amount         Float
+  status         String       @default("PENDING")
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  consultation   Consultation @relation(fields: [consultationId], references: [id])
+}
+
+model HospitalConfig {
+  id        String   @id @default(uuid())
+  name      String
+  address   String?
+  phone     String?
+  email     String?
+  website   String?
+  logo      String?
+  currency  String   @default("$")
+  createdAt DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Notification Config
+  emailProvider String   @default("MOCK") // "MOCK", "REAL", "SMTP"
+  emailApiKey   String?
+  emailHost     String?
+  emailPort     Int?
+  emailUser     String?
+  emailPass     String?
+  smsProvider   String   @default("MOCK") // "MOCK" or "REAL"
+  smsSid        String?
+  smsAuthToken  String?
+  smsFromNumber String?
+}

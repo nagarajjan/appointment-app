@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next-Gen Appointment System | Marketing Brochure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-cyan: #06b6d4;
+            --brand-green: #10b981;
+            --brand-dark: #0F172A;
+            --brand-light: #F8FAFC;
+            --text-muted: #64748b;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--brand-light);
+            color: var(--brand-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: var(--brand-dark);
+            color: var(--white);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--brand-cyan), var(--brand-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero {
+            position: relative;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            background: var(--brand-dark);
+            overflow: hidden;
+        }
+
+        .hero-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+            transition: transform 10s ease;
+        }
+
+        .hero:hover .hero-img {
+            transform: scale(1.1);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--brand-cyan), var(--brand-green));
+            color: var(--white);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(6, 182, 212, 0.4);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1.125rem;
+        }
+
+        .portals {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .portal-card {
+            background: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--brand-cyan), var(--brand-green));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .portal-card:hover::before {
+            opacity: 1;
+        }
+
+        .icon {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 1.5rem;
+            background: rgba(6, 182, 212, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--brand-cyan);
+        }
+
+        .portal-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .feature-item h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-item h4::before {
+            content: '✓';
+            color: var(--brand-green);
+            font-weight: 800;
+        }
+
+        .cta-section {
+            background: var(--brand-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 5%;
+            margin-top: 4rem;
+            border-radius: 40px;
+            margin: 0 5% 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, var(--brand-cyan), transparent 60%),
+                        radial-gradient(circle at bottom left, var(--brand-green), transparent 60%);
+            opacity: 0.1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Next-Gen Appointments</div>
+    </header>
+
+    <section class="hero">
+        <img src="hero_image.png" alt="Futuristic Medical Office" class="hero-img">
+        <div class="hero-content">
+            <h1>Revolutionizing Medical Practice</h1>
+            <p>A comprehensive, intelligent, and seamless platform designed for modern medical institutions. Empowering doctors, patients, and administrators like never before.</p>
+            <a href="#" class="btn btn-primary">Discover More</a>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="section-title">
+            <h2>Our Specialized Portals</h2>
+            <p>Tailored experiences for every stakeholder in the healthcare ecosystem.</p>
+        </div>
+
+        <div class="portals">
+            <div class="portal-card">
+                <div class="icon">👨‍⚕️</div>
+                <h3>Doctor Portal</h3>
+                <p>Efficiently manage your schedule, view patient history, and conduct digital consultations with ease. AI-assisted insights help you focus on care.</p>
+            </div>
+            <div class="portal-card">
+                <div class="icon">👤</div>
+                <h3>Patient Portal</h3>
+                <p>Book appointments in seconds, access your medical records, and stay connected with your healthcare providers from anywhere.</p>
+            </div>
+            <div class="portal-card">
+                <div class="icon">🏢</div>
+                <h3>Admin Portal</h3>
+                <p>Full control over institution operations. Real-time analytics, department management, and resource optimization at your fingertips.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" style="background: white; border-radius: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.03);">
+        <div class="section-title">
+            <h2>Why Choose Our Platform?</h2>
+            <p>Built with cutting-edge technology to solve real-world healthcare challenges.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-item">
+                <h4>AI-Powered Matching</h4>
+                <p>Smart appointment scheduling that optimizes doctor availability and patient urgency.</p>
+            </div>
+            <div class="feature-item">
+                <h4>Real-time Analytics</h4>
+                <p>Gain deep insights into institution performance with live data visualization.</p>
+            </div>
+            <div class="feature-item">
+                <h4>Secure Data Handling</h4>
+                <p>Enterprise-grade security ensuring patient confidentiality and compliance.</p>
+            </div>
+            <div class="feature-item">
+                <h4>Seamless Integration</h4>
+                <p>Connects effortlessly with existing medical systems and laboratory workflows.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="cta-section">
+        <div class="cta-bg"></div>
+        <div class="hero-content" style="margin: 0 auto;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Ready to Transform Your Clinic?</h2>
+            <p style="margin-bottom: 2.5rem;">Join the future of healthcare management today. Experience a demo tailored to your institution.</p>
+            <a href="#" class="btn btn-primary">Get Started Now</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Next-Gen Appointment System. Empowering Healthcare through Innovation.</p>
+    </footer>
+</body>
+</html>
